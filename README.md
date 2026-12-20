@@ -172,6 +172,19 @@ python -m unittest discover -s tests -t .
 
 327 tests. They run without a token and without the network, against a fake Telegram and stand-ins for the speech model and the text reader. One test calls the Mac's real text reader on a blank picture and is skipped on other systems. GitHub runs them on every push.
 
+## Big files: where to get them
+
+The repository holds only the code, our own small model (`models/model.npz`, 3 MB), the results and the docs. Everything below is left out of git and can be downloaded again. The bot answers text messages without any of it.
+
+| What | Size | Source | How to get it |
+|---|---|---|---|
+| Speech-to-text model, Whisper large-v3-turbo | 1.6 GB | [mobiuslabsgmbh/faster-whisper-large-v3-turbo](https://huggingface.co/mobiuslabsgmbh/faster-whisper-large-v3-turbo) (MIT) | `python -m scamdet.voice --install` |
+| Public message sets, two of them | 10.5 MB | [sukhrobnurali/uzbek_spam_dataset](https://huggingface.co/datasets/sukhrobnurali/uzbek_spam_dataset) (MIT), [Bektemir96az96/Uzbek_and_Russian_Phishing_dataset](https://huggingface.co/datasets/Bektemir96az96/Uzbek_and_Russian_Phishing_dataset) (Apache-2.0) | `python -m scamdet.public --download` |
+| Uzbek recordings for measuring speech, FLEURS dev part | 212 MB | [google/fleurs](https://huggingface.co/datasets/google/fleurs) (CC-BY-4.0) | By hand into `data/voice/`, only to repeat the measurement |
+| Python packages | about 0.5 GB | `requirements.txt`, `requirements-train.txt`, `requirements-voice.txt` | `pip install -r ...` |
+
+What each one is used for: [docs/DISCLOSURE.md](docs/DISCLOSURE.md).
+
 ## Folders
 
 | Path | What is in it |

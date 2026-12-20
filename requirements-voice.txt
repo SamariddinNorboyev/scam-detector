@@ -1,0 +1,8 @@
+# Needed only for voice messages. Optional: without it the bot works and says
+# that it cannot check voice messages yet.
+# It runs a reused speech-to-text model (Whisper) on this computer.
+# Tried on 12 Dec 2026 on macOS (Apple M2), Python 3.11, where it brought in
+# ctranslate2 4.9.2, av 18.1.1, onnxruntime 1.32.0, tokenizers 0.23.3 and
+# huggingface-hub 2.7.0: about 55 MB in all. Not tried on Windows or Linux.
+-r requirements.txt
+faster-whisper==1.2.1

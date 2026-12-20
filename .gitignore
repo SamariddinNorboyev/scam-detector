@@ -1,0 +1,28 @@
+# secrets and the local environment
+.env
+.venv/
+
+# the collection database stays on the laptop
+data/*.sqlite3
+data/*.sqlite3-journal
+
+# exported messages: remove this line only after the repository is private
+# and the team has read the export for personal data
+data/raw/
+
+# made by "python -m scamdet.train --sample": made-up messages, never a result
+models/sample_model.npz
+results/sample/
+
+# public message sets made by other people; fetch them with python -m scamdet.public
+data/public/
+
+# the reused speech-to-text model for voice messages (over 1 GB); see README, Voice messages
+models/voice/
+
+# recordings for measuring it: people's voices stay on the laptop
+data/voice/
+
+__pycache__/
+*.pyc
+.DS_Store

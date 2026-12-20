@@ -1,0 +1,4 @@
+# Needed to run the bot and the terminal check.
+aiogram==3.34.0
+numpy==2.4.6
+tzdata; platform_system == "Windows"
